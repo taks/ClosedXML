@@ -112,9 +112,6 @@ namespace ClosedXML.Excel
                     if (phonetic.End > text.Length)
                         throw new ArgumentException("Phonetic run end index must be at most length of a text.");
 
-                    if (phonetic.Start < prevPhoneticEndIdx)
-                        throw new ArgumentException("Phonetic runs must be in ascending order and can't overlap.");
-
                     phoneticRuns[phoneticRunIdx++] = new PhoneticRun(phonetic.Text, phonetic.Start, phonetic.End);
                     prevPhoneticEndIdx = phonetic.End;
                 }
